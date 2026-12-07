@@ -1,0 +1,8 @@
+{
+  "name": "CineIA Narrado",
+  "description": "Plataforma interactiva de historias cinematográficas narradas en español con guiones generados por Gemini Flash, imágenes de Pollinations.ai y reproductor tipo streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #07080b;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #07080b;
+    color: #f4f4f5;
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, textarea, select, input {
+    outline-color: #e11d48;
+  }
+}
+
+/* Glassmorphism surfaces with subtle luminous hairline edge */
+.studio-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 24, 32, 0.72) 0%,
+    rgba(13, 14, 20, 0.82) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 48px -24px rgba(0, 0, 0, 0.8);
+}
+
+.studio-glass-hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.studio-glass-hover:hover {
+  border-color: rgba(244, 63, 94, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 54px -22px rgba(225, 29, 72, 0.22);
+}
+
+/* Dark cinematic radial vignette */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(0, 0, 0, 0.22) 72%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+}
+
+/* Crisp documentary subtitles with thick black outline */
+.subtitle-stroke {
+  -webkit-text-stroke: 1.5px #000000;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #000000,
+    0 -2px 0 #000000,
+    2px 0 0 #000000,
+    -2px 0 0 #000000,
+    2px 2px 0 #000000,
+    -2px 2px 0 #000000,
+    2px -2px 0 #000000,
+    -2px -2px 0 #000000,
+    0 4px 14px rgba(0, 0, 0, 0.92);
+}
+
+/* Compositor-only Ken Burns camera movements (4 alternating motions) */
+@keyframes kb-zoom-in {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes kb-zoom-out {
+  0% {
+    transform: scale(1.14) translate3d(0, -1%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kb-pan-left {
+  0% {
+    transform: scale(1.12) translate3d(2.4%, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-2.4%, -0.5%, 0);
+  }
+}
+
+@keyframes kb-pan-right {
+  0% {
+    transform: scale(1.12) translate3d(-2.4%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(2.4%, 0.5%, 0);
+  }
+}
+
+.ken-burns-zoom-in {
+  animation: kb-zoom-in 16s ease-out forwards;
+}
+
+.ken-burns-zoom-out {
+  animation: kb-zoom-out 16s ease-out forwards;
+}
+
+.ken-burns-pan-left {
+  animation: kb-pan-left 16s linear forwards;
+}
+
+.ken-burns-pan-right {
+  animation: kb-pan-right 16s linear forwards;
+}
+
+.ken-burns-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns-zoom-in,
+  .ken-burns-zoom-out,
+  .ken-burns-pan-left,
+  .ken-burns-pan-right {
+    animation: none !important;
+    transform: scale(1) !important;
+  }
+}
+
+/* Subtle dark video studio scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
